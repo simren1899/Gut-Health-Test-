@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>3‑Minute Gut Health Test</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="A quick gut health self-check. Get a score and simple next steps in under 3 minutes.">
+  <style>
+    :root{
+      --sage:#C8D8C0;
+      --bottle:#0B3D2E;
+      --bottle-dark:#145A44;
+      --black:#111111;
+      --white:#FFFFFF;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; background:var(--sage); color:var(--black);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.45;
+    }
+    .wrap{
+      max-width:860px; margin:0 auto; padding:24px;
+    }
+    header{
+      background:var(--bottle); color:var(--white);
+      padding:28px 24px; border-radius:0 0 16px 16px;
+    }
+    header h1{ margin:0 0 6px; font-size:26px; font-weight:800; letter-spacing:0.2px; }
+    header p{ margin:0; color:#d9efe6; }
+    .card{
+      background:var(--white); border:1px solid var(--border); border-radius:14px;
+      padding:18px; margin-top:-16px; box-shadow:0 6px 18px rgba(11,61,46,0.08);
+    }
+    .q{ margin:14px 0; padding:14px; border:1px solid var(--border); border-radius:10px; background:#fff; }
+    .q h3{ margin:0 0 10px; font-size:16px; color:var(--bottle); }
+    label{ display:block; margin:8px 0; cursor:pointer; }
+    input[type="radio"]{ accent-color:var(--bottle); }
+    .actions{ margin-top:18px; display:flex; gap:12px; flex-wrap:wrap; }
+    button{
+      padding:10px 16px; border-radius:10px; cursor:pointer; border:1px solid var(--bottle);
+      background:var(--bottle); color:var(--white); font-weight:700;
+    }
+    button.secondary{ background:var(--white); color:var(--bottle); }
+    .result{
+      margin-top:18px; padding:16px; border-radius:12px; border:1px solid var(--border); background:#fff;
+    }
+    .scoreline{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .scoreline b{ font-size:18px; }
+    .badge{
+      padding:6px 10px; border-radius:999px; font-weight:700; color:#fff; background:var(--bottle-dark);
+      border:1px solid rgba(0,0,0,0.05);
+    }
+    .meter{ height:14px; background:#eef2ee; border-radius:7px; overflow:hidden; margin:10px 0 0; border:1px solid #e3eadf; }
+    .bar{ height:100%; width:0%; transition:width 320ms ease; background:var(--bottle-dark); }
+    .note{ color:var(--muted); font-size:12px; margin-top:10px; }
+    footer{ color:#234; font-size:12px; text-align:center; padding:28px 0 10px; }
+    .disclaimer{ color:#2a3a32; font-size:12px; margin-top:6px; }
+    @media (min-width:960px){
+      .card{ padding:22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>3‑Minute Gut Health Test</h1>
+      <p>10 quick questions. Instant score and simple, practical tips.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="card">
+      <form id="gutForm" novalidate>
+        <p style="margin:0 0 8px;color:#3b5f52">Select the option that best matches your typical week.</p>
+        <!-- Q1 -->
+        <div class="q">
+          <h3>1) How often do you have bowel movements?</h3>
+          <label><input type="radio" name="q1" value="10"> 1–2/day</label>
+          <label><input type="radio" name="q1" value="8"> Once/day</label>
+          <label><input type="radio" name="q1" value="4"> Every 2–3 days</label>
+          <label><input type="radio" name="q1" value="0"> Less than every 3 days</label>
+        </div>
+        <!-- Q2 -->
+        <div class="q">
+          <h3>2) Stool consistency (typical)?</h3>
+          <label><input type="radio" name="q2" value="10"> Mostly formed/soft (Bristol 3–4)</label>
+          <label><input type="radio" name="q2" value="7"> Occasionally loose or hard</label>
+          <label><input type="radio" name="q2" value="3"> Frequently loose (Bristol 6)</label>
+          <label><input type="radio" name="q2" value="0"> Mostly watery or pellets (7 or 1)</label>
+        </div>
+        <!-- Q3 -->
+        <div class="q">
+          <h3>3) Bloating or abdominal discomfort?</h3>
+          <label><input type="radio" name="q3" value="10"> Rarely</label>
+          <label><input type="radio" name="q3" value="7"> 1–2 days/week</label>
+          <label><input type="radio" name="q3" value="4"> 3–4 days/week</label>
+          <label><input type="radio" name="q3" value="0"> Most days</label>
+        </div>
+        <!-- Q4 -->
+        <div class="q">
+          <h3>4) Unexplained gas, belching, or heartburn?</h3>
+          <label><input type="radio" name="q4" value="10"> Rarely</label>
+          <label><input type="radio" name="q4" value="7"> 1–2 days/week</label>
+          <label><input type="radio" name="q4" value="4"> 3–4 days/week</label>
+          <label><input type="radio" name="q4" value="0"> Most days</label>
+        </div>
+        <!-- Q5 -->
+        <div class="q">
+          <h3>5) Recent antibiotics (past 6 months)?</h3>
+          <label><input type="radio" name="q5" value="10"> No</label>
+          <label><input type="radio" name="q5" value="5"> Yes, once</label>
+          <label><input type="radio" name="q5" value="0"> Yes, multiple courses</label>
+        </div>
+        <!-- Q6 -->
+        <div class="q">
+          <h3>6) Fiber intake (whole grains, legumes, veg/fruit)?</h3>
+          <label><input type="radio" name="q6" value="10"> 25–35g/day, most days</label>
+          <label><input type="radio" name="q6" value="7"> Some daily, ~15–25g</label>
+          <label><input type="radio" name="q6" value="3"> Low, &lt;15g most days</label>
+          <label><input type="radio" name="q6" value="0"> Very low, rarely eat fiber</label>
+        </div>
+        <!-- Q7 -->
+        <div class="q">
+          <h3>7) Fermented foods (yogurt/kefir, kimchi, sauerkraut, miso)?</h3>
+          <label><input type="radio" name="q7" value="10"> 4–7×/week</label>
+          <label><input type="radio" name="q7" value="7"> 1–3×/week</label>
+          <label><input type="radio" name="q7" value="3"> &lt;1×/week</label>
+          <label><input type="radio" name="q7" value="0"> Never</label>
+        </div>
+        <!-- Q8 -->
+        <div class="q">
+          <h3>8) Ultra‑processed foods, sugary drinks, artificial sweeteners?</h3>
+          <label><input type="radio" name="q8" value="10"> Rarely</label>
+          <label><input type="radio" name="q8" value="7"> A few times/week</label>
+          <label><input type="radio" name="q8" value="3"> Most days</label>
+          <label><input type="radio" name="q8" value="0"> Multiple times/day</label>
+        </div>
+        <!-- Q9 -->
+        <div class="q">
+          <h3>9) Stress and sleep (≤7–9h, manageable stress)?</h3>
+          <label><input type="radio" name="q9" value="10"> Good sleep + low/moderate stress</label>
+          <label><input type="radio" name="q9" value="7"> Variable sleep or moderate stress</label>
+          <label><input type="radio" name="q9" value="3"> Poor sleep or high stress</label>
+          <label><input type="radio" name="q9" value="0"> Poor sleep + high stress</label>
+        </div>
+        <!-- Q10 -->
+        <div class="q">
+          <h3>10) Unintentional weight change, skin issues, or food triggers after meals?</h3>
+          <label><input type="radio" name="q10" value="10"> Rarely</label>
+          <label><input type="radio" name="q10" value="7"> Occasionally</label>
+          <label><input type="radio" name="q10" value="3"> Frequently</label>
+          <label><input type="radio" name="q10" value="0"> Most meals trigger symptoms</label>
+        </div>
+        <div class="actions">
+          <button type="button" id="calcBtn">Calculate Score</button>
+          <button type="reset" class="secondary" id="resetBtn">Reset</button>
+        </div>
+      </form>
+      <div id="result" class="result" style="display:none;">
+        <div class="scoreline">
+          <b id="scoreText">Gut health score: 0%</b>
+          <span id="catBadge" class="badge">—</span>
+        </div>
+        <div class="meter" aria-hidden="true"><div id="bar" class="bar"></div></div>
+        <div id="category" style="margin-top:10px;font-weight:700;color:var(--bottle);"></div>
+        <div id="tips" class="note"></div>
+        <p class="disclaimer">Wellness screener only, not a diagnosis. If symptoms are severe or persistent, consult a healthcare professional.</p>
+      </div>
+    </div>
+    <footer>
+      <div>© Your Brand — Gut Health Self‑Check</div>
+    </footer>
+  </main>
+  <script>
+    const form = document.getElementById('gutForm');
+    const resultBox = document.getElementById('result');
+    const scoreText = document.getElementById('scoreText');
+    const category = document.getElementById('category');
+    const catBadge = document.getElementById('catBadge');
+    const tips = document.getElementById('tips');
+    const bar = document.getElementById('bar');
+    const calcBtn = document.getElementById('calcBtn');
+    function getRawScore() {
+      let total = 0;
+      for (let i = 1; i <= 10; i++) {
+        const chosen = form.querySelector('input[name="q'+i+'"]:checked');
+        if (!chosen) return null; // require all answers
+        total += Number(chosen.value);
+      }
+      return Math.max(0, Math.min(100, total));
+    }
+    function categoryFrom(score) {
+      if (score < 25) return { label: "Your gut is in bad shape", color: "#b91c1c" };          // red
+      if (score < 50) return { label: "You need some gut help", color: "#b45309" };            // amber
+      if (score < 75) return { label: "We’re looking good but can improve", color: "#145A44" };// bottle-accent
+      return { label: "Maintenance", color: "#0B3D2E" };                                       // bottle
+    }
+    function tipFor(score) {
+      if (score < 25) {
+        return "Start with basics: hydrate, add fiber gradually (veg, legumes, oats), limit ultra‑processed foods, and seek clinical advice if symptoms persist.";
+      } else if (score < 50) {
+        return "Add daily plants and fermented foods, reduce sugary drinks/sweeteners, and anchor consistent sleep and stress routines.";
+      } else if (score < 75) {
+        return "Good baseline. Aim for 20–30 different plants/week, regular movement, and watch personal trigger patterns.";
+      } else {
+        return "Great maintenance zone. Keep balanced fiber, some fermented foods, and consistent sleep/stress habits.";
+      }
+    }
+    function render(score) {
+      const cat = categoryFrom(score);
+      scoreText.textContent = "Gut health score: " + score + "%";
+      category.textContent = cat.label;
+      catBadge.textContent = score + "%";
+      catBadge.style.background = cat.color;
+      resultBox.style.display = "block";
+      bar.style.width = score + "%";
+      bar.style.background = cat.color;
+      tips.textContent = tipFor(score);
+    }
+    calcBtn.addEventListener('click', () => {
+      const raw = getRawScore();
+      if (raw === null) {
+        alert('Please answer all 10 questions.');
+        return;
+      }
+      render(Math.round(raw));
+      // Optional: basic analytics ping (replace with your endpoint)
+      // fetch('[your-analytics-endpoint.example](https://your-analytics-endpoint.example/submit)', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({score: Math.round(raw), ts: Date.now()})}).catch(()=>{});
+    });
+    form.addEventListener('change', () => {
+      const raw = getRawScore();
+      if (raw !== null) render(Math.round(raw));
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      resultBox.style.display = 'none';
+      bar.style.width = '0%';
+    });
+  </script>
+</body>
+</html>
